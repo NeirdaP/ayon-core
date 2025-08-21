@@ -1456,6 +1456,8 @@ class PlaceholderLoadMixin(object):
             "\nCurrent Folder: Template loader will look for products"
             " of current context folder (Folder /assets/bob will"
             " find asset)"
+            "\nLinked Folder: Template loader will look for products"
+            " of folder linked with type 'breakdown'"
             "\nAll folders: All folders matching the regex will be"
             " used."
         )
