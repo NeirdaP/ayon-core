@@ -1,7 +1,6 @@
 name = "core"
 title = "Core"
-version = "1.6.0"
-
+version = "1.6.0+smks.0.0.1"
 client_dir = "ayon_core"
 
 plugin_for = ["ayon_server"]
