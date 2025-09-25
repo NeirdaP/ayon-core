@@ -1438,6 +1438,8 @@ class PlaceholderLoadMixin(object):
             "\nCurrent Folder: Template loader will look for products"
             " of current context folder (Folder /assets/bob will"
             " find asset)"
+            "\nLinked Folder: Template loader will look for products"
+            " of folder linked with type 'breakdown'"
             "\nAll folders: All folders matching the regex will be"
             " used."
         )
@@ -1628,18 +1630,22 @@ class PlaceholderLoadMixin(object):
             folder_ids = [current_folder_entity["id"]]
 
         elif builder_type == "linked_folders":
-            # link type from placeholder data or default to "template"
-            link_type = placeholder.data.get("link_type", "template")
-            # Get all linked folders for the current folder
-            if hasattr(self, "builder") and isinstance(
-                    self.builder, AbstractTemplateBuilder):
-                # self.builder: AbstractTemplateBuilder
-                folder_ids = [
-                    linked_folder_entity["id"]
-                    for linked_folder_entity in (
-                        self.builder.get_linked_folder_entities(
-                            link_type=link_type))
-                ]
+            folder_ids = {
+                folder_entity["id"]
+                for folder_entity in get_folders(
+                    project_name,
+                    folder_ids={
+                        link["entityId"]
+                        for link in get_folder_links(
+                            project_name,
+                            folder_id=current_folder_entity["id"],
+                            link_types=["breakdown"]    # Might be supa-specific
+                        )
+                    },
+                    folder_path_regex=folder_path_regex,
+                    fields={"id"}
+                )
+            }
 
         if not folder_ids:
             return []
