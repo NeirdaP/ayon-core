@@ -44,6 +44,7 @@ class CollectResourcesPath(pyblish.api.InstancePlugin):
                 "rig",
                 "plate",
                 "look",
+                "lookanim",
                 "mvLook",
                 "yetiRig",
                 "yeticache",
