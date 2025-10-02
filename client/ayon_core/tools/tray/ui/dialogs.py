@@ -71,7 +71,7 @@ class UpdateDialog(QtWidgets.QDialog):
             (
                 "Your AYON needs to update."
                 "<br/><br/>Please restart AYON launcher and all running"
-                " applications as soon as possible."
+                " applications (Maya, Nuke etc...) as soon as possible."
             ),
             top_widget
         )
