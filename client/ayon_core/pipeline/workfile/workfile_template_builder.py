@@ -1736,6 +1736,10 @@ class PlaceholderLoadMixin(object):
         loader_name = placeholder.data["loader"]
         loader_args = self.parse_loader_args(placeholder.data["loader_args"])
 
+        original_count = loader_args.get("count") or 1
+        current_folder_id = self.builder.current_folder_entity.get("id")
+        builder_type = placeholder.data["builder_type"]
+
         placeholder_representations = [
             repre_entity
             for repre_entity in self._get_representations(placeholder)
@@ -1763,6 +1767,21 @@ class PlaceholderLoadMixin(object):
 
         failed = False
         for repre_load_context in filtered_repre_contexts:
+            loader_args["count"] = original_count
+
+            # For linked folders builder, check casting to determine how 
+            # many instances of the representation to load
+            if builder_type == "linked_folders":
+                folder_id = repre_load_context["folder"]["id"]
+
+                links = get_folder_links(
+                    repre_load_context["project"]["name"],
+                    folder_id, link_types=["breakdown"]     # For now assuming that breakdown = casting
+                )
+                # Count number of breakdown links between current folder and repre
+                count = len([link for link in links if link.get("entityId") == current_folder_id])
+                loader_args["count"] = count
+
             folder_path = repre_load_context["folder"]["path"]
             product_name = repre_load_context["product"]["name"]
             representation = repre_load_context["representation"]
