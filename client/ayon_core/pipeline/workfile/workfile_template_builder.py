@@ -27,6 +27,7 @@ from ayon_api import (
     get_products,
     get_last_versions,
     get_representations,
+    get_hero_versions,
 )
 
 from ayon_core.settings import get_project_settings
@@ -1542,6 +1543,15 @@ class PlaceholderLoadMixin(object):
                     " field regex to product name"
                 )
             ),
+            attribute_definitions.BoolDef(
+                "hero_version", 
+                label="Hero version",
+                default=True,
+                tooltip=(
+                    "Whether or not to load the hero versions of the \
+                    representations corresponding to this placeholder"
+                )
+            ),
         ]
 
     def parse_loader_args(self, loader_args):
@@ -1669,12 +1679,20 @@ class PlaceholderLoadMixin(object):
         if not filtered_product_ids:
             return []
 
-        version_ids = set(
+        if placeholder.data.get("hero_version"):
+            version_ids = set(
             version["id"]
-            for version in get_last_versions(
+            for version in get_hero_versions(
                 project_name, filtered_product_ids, fields={"id"}
-            ).values()
-        )
+            )
+            )
+        else:
+            version_ids = set(
+                version["id"]
+                for version in get_last_versions(
+                    project_name, filtered_product_ids, fields={"id"}
+                ).values()
+            )
         return list(get_representations(
             project_name,
             representation_names=representation_names,
