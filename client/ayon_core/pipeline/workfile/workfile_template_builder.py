@@ -603,7 +603,7 @@ class AbstractTemplateBuilder(ABC):
 
         for placeholder in placeholders:
             plugin = placeholder.plugin
-            plugin.repopulate_placeholder(placeholder)
+            plugin.populate_placeholder(placeholder)
 
         self.clear_shared_populate_data()
 
@@ -1785,6 +1785,18 @@ class PlaceholderLoadMixin(object):
             folder_path = repre_load_context["folder"]["path"]
             product_name = repre_load_context["product"]["name"]
             representation = repre_load_context["representation"]
+
+            # Before loading, check how many of this repre are already in the scene
+            # Only proceed if it's not in the scene, or if it's in the scene but with a smaller number
+            loaded_repre_containers = [container for container in self.builder._host.get_containers() if container.get("representation")==representation.get("id")]
+
+            if len(loaded_repre_containers) >= loader_args["count"]:
+                continue
+            else:
+                # Load the difference of what we need
+                loader_args["count"] = (loader_args["count"] - len(loaded_repre_containers))
+
+
             self._before_repre_load(
                 placeholder, representation
             )
