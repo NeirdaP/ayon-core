@@ -1,6 +1,6 @@
 name = "core"
 title = "Core"
-version = "1.6.13+smks.0.4.0"
+version = "1.7.2+smks-0.4.0"
 client_dir = "ayon_core"
 
 plugin_for = ["ayon_server"]
@@ -11,6 +11,7 @@ ayon_server_version = ">=1.8.4,<2.0.0"
 ayon_launcher_version = ">=1.0.2"
 ayon_required_addons = {}
 ayon_compatible_addons = {
+    "ayon_third_party": ">=1.3.0",
     "ayon_ocio": ">=1.2.1",
     "applications": ">=1.1.2",
     "harmony": ">0.4.0",
