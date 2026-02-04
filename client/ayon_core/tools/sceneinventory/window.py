@@ -55,11 +55,22 @@ class SceneInventoryWindow(QtWidgets.QDialog):
         headers_layout.addWidget(update_all_button, 0)
         headers_layout.addWidget(refresh_button, 0)
 
+        scene_casting_widget = QtWidgets.QWidget(self)
+        scene_casting_layout = QtWidgets.QHBoxLayout(scene_casting_widget)
+        scene_casting_layout.setContentsMargins(0, 0, 0, 0)
+
+        casting_to_scene_button = QtWidgets.QPushButton("Pull from Casting")
+        casting_to_scene_button.clicked.connect(controller.update_scene_from_casting)
+        
+        scene_casting_layout.addWidget(casting_to_scene_button)
+        scene_casting_layout.addItem( QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum))
+
         view = SceneInventoryView(controller, self)
 
         main_layout = QtWidgets.QVBoxLayout(self)
-        main_layout.addWidget(headers_widget, 0)
-        main_layout.addWidget(view, 1)
+        main_layout.addWidget(headers_widget)
+        main_layout.addWidget(scene_casting_widget)
+        main_layout.addWidget(view)
 
         show_timer = QtCore.QTimer()
         show_timer.setInterval(0)

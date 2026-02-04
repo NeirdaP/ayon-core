@@ -170,3 +170,6 @@ class SceneInventoryController:
 
     def _create_event_system(self):
         return QueuedEventSystem()
+
+    def update_scene_from_casting(self):
+        self._host.update_scene_from_casting()
