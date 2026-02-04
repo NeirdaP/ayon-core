@@ -96,6 +96,12 @@ class HostBase(AbstractHost):
 
         pass
 
+    def update_scene_from_casting(self):
+        """
+        To be overridden by hosts
+        """
+        pass
+
     def get_app_information(self) -> ApplicationInformation:
         """Running application information.
 
