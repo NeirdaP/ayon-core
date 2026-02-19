@@ -1465,6 +1465,10 @@ class PlaceholderLoadMixin(object):
         if product_type is None:
             product_type = options.get("family")
 
+        hero_version = options.get("hero_version")
+        if hero_version is None:
+            hero_version = True        
+
         return [
             attribute_definitions.UISeparatorDef(),
             attribute_definitions.UILabelDef("Main attributes"),
@@ -1564,7 +1568,7 @@ class PlaceholderLoadMixin(object):
             attribute_definitions.BoolDef(
                 "hero_version", 
                 label="Hero version",
-                default=True,
+                default=hero_version,
                 tooltip=(
                     "Whether or not to load the hero versions of the \
                     representations corresponding to this placeholder"
