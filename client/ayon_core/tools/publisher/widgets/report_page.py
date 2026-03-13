@@ -1458,8 +1458,8 @@ class InstancesLogsView(QtWidgets.QFrame):
                 widget = InstanceLogsWidget(instance, self._content_widget)
                 self._views_by_instance_id[instance_id] = widget
                 self._content_layout.addWidget(widget, 0)
-
-            widget.setVisible(True)
+            else:
+                widget.setVisible(True)
             widget.set_log_filters(
                 self._visible_filters, self._plugin_ids_filter
             )
