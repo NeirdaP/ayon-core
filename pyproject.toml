@@ -6,7 +6,7 @@
 [project]
 name = "ayon-core"
 <<<<<<< HEAD
-version = "1.9.0+smks-0.4.2"
+version = "1.9.0+smks-0.4.3"
 =======
 version = "1.9.0"
 >>>>>>> d807bd5879093bc06cb84067a24f28f315acdfc4
