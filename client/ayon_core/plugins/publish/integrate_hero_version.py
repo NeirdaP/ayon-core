@@ -327,7 +327,7 @@ class IntegrateHeroVersion(
                 backup_hero_publish_dir
             ))
             try:
-                os.rename(hero_publish_dir, backup_hero_publish_dir)
+                shutil.copytree(hero_publish_dir, backup_hero_publish_dir)
             except PermissionError:
                 raise AssertionError((
                     "Could not create hero version because it is not"
