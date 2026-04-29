@@ -5,11 +5,7 @@
 
 [project]
 name = "ayon-core"
-<<<<<<< HEAD
-version = "1.9.0+smks-0.4.2"
-=======
-version = "1.9.0"
->>>>>>> d807bd5879093bc06cb84067a24f28f315acdfc4
+version = "1.9.0+smks-0.4.3"
 description = "AYON core provides the base building blocks for all other AYON addons and integrations and is responsible for discovery and initialization of other addons."
 authors = [
     {name = "Ynput s.r.o.", email = "info@ynput.io"}
