@@ -1450,16 +1450,23 @@ class InstancesLogsView(QtWidgets.QFrame):
         self._update_needed = False
 
         instance_ids = self._instance_ids_filter
-        to_hide = set()
         if not instance_ids:
-            instance_ids = self._instances_by_id
-        else:
-            to_hide = set(self._instances_by_id) - set(instance_ids)
+            # No specific filter: don't create widgets eagerly.
+            # Widgets will be created on demand when user selects
+            # specific instances. This avoids creating thousands of
+            # log widgets upfront which freezes the UI.
+            for widget in self._views_by_instance_id.values():
+                widget.setVisible(False)
+            return
+
+        to_hide = set(self._instances_by_id) - set(instance_ids)
 
         for instance_id in instance_ids:
             widget = self._views_by_instance_id.get(instance_id)
             if widget is None:
-                instance = self._instances_by_id[instance_id]
+                instance = self._instances_by_id.get(instance_id)
+                if instance is None:
+                    continue
                 widget = InstanceLogsWidget(instance, self._content_widget)
                 self._views_by_instance_id[instance_id] = widget
                 self._content_layout.addWidget(widget, 0)
