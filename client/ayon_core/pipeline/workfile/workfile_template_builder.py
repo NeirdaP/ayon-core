@@ -1697,7 +1697,7 @@ class PlaceholderLoadMixin(object):
         products = list(get_products(
             project_name,
             folder_ids=folder_ids,
-            product_types={product_base_type},
+            product_base_types={product_base_type},
             fields={"id", "name"}
         ))
         filtered_product_ids = set()
