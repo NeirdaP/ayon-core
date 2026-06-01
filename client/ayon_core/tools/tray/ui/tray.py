@@ -493,6 +493,7 @@ class TrayManager:
         login_action.triggered.connect(self._on_ayon_login)
         tray_menu.addAction(login_action)
         version_string = os.getenv("AYON_VERSION", "AYON Info")
+        version_string += f" [{os.getenv('AYON_BUNDLE_NAME')}]"
 
         version_action = QtWidgets.QAction(version_string, self.tray_widget)
         version_action.triggered.connect(self._on_version_action)
