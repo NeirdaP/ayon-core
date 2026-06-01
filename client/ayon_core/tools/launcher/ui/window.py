@@ -1,3 +1,4 @@
+import os
 from qtpy import QtWidgets, QtCore, QtGui
 
 from ayon_core import style, resources
@@ -28,7 +29,8 @@ class LauncherWindow(QtWidgets.QWidget):
 
         icon = QtGui.QIcon(resources.get_ayon_icon_filepath())
         self.setWindowIcon(icon)
-        self.setWindowTitle("Launcher")
+        project_bundle_name = os.getenv("AYON_BUNDLE_NAME")
+        self.setWindowTitle(f"Launcher [{project_bundle_name}]")
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
         self.setAttribute(QtCore.Qt.WA_DeleteOnClose, False)
 
