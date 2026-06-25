@@ -1824,15 +1824,17 @@ class PlaceholderLoadMixin(object):
             # For linked folders builder, check casting to determine how 
             # many instances of the representation to load
             if builder_type == "linked_folders":
-                folder_id = repre_load_context["folder"]["id"]
+                # Hacky thing to remove casting check for camera since it's causing hanging in database :(
+                if not "camera" in repre_load_context["product"]["name"].lower():
+                    folder_id = repre_load_context["folder"]["id"]
 
-                links = get_folder_links(
-                    repre_load_context["project"]["name"],
-                    folder_id, link_types=["breakdown"]     # For now assuming that breakdown = casting
-                )
-                # Count number of breakdown links between current folder and repre
-                count = len([link for link in links if link.get("entityId") == current_folder_id])
-                loader_args["count"] = count
+                    links = get_folder_links(
+                        repre_load_context["project"]["name"],
+                        folder_id, link_types=["breakdown"]     # For now assuming that breakdown = casting
+                    )
+                    # Count number of breakdown links between current folder and repre
+                    count = len([link for link in links if link.get("entityId") == current_folder_id])
+                    loader_args["count"] = count
 
             folder_path = repre_load_context["folder"]["path"]
             product_name = repre_load_context["product"]["name"]
